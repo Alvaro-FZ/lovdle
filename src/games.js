@@ -1,5 +1,6 @@
 import Lovdle from './Lovdle';
 import CatChess from './CatChess';
+import AdventCalendar from './AdventCalendar';
 
 export const GAMES = [
   {
@@ -19,5 +20,14 @@ export const GAMES = [
     emoji: '🐱',
     gradient: 'linear-gradient(135deg, #8ad0f5 0%, #3f9fd4 100%)',
     component: CatChess,
+  },
+  {
+    id: 'advent',
+    title: 'CALENDARIO',
+    tagline: '24 sorpresas de diciembre',
+    description: 'Un calendario de adviento con una sorpresa cada día. Si te saltas uno, podrás abrirlo después.',
+    emoji: '🎄',
+    gradient: 'linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)',
+    component: AdventCalendar,
   },
 ];
