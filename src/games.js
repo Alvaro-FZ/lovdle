@@ -23,9 +23,9 @@ export const GAMES = [
   },
   {
     id: 'advent',
-    title: 'CALENDARIO',
+    title: 'CARACOLI DE ADVIENTO',
     tagline: '24 sorpresas de diciembre',
-    description: 'Un calendario de adviento con una sorpresa cada día. Si te saltas uno, podrás abrirlo después.',
+    description: 'Un calendario de adviento con una sorpresa cada día para mi amor hermoso.',
     emoji: '🎄',
     gradient: 'linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)',
     component: AdventCalendar,

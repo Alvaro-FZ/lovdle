@@ -712,6 +712,7 @@ export default function AdventCalendar({ onExit }) {
                 : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
             }`}
             title="Permite abrir todas las casillas para probar"
+            disabled={true}
           >
             {testMode ? 'Modo prueba: ON' : 'Modo prueba: OFF'}
           </button>
