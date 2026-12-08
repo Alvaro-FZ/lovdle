@@ -16,6 +16,7 @@
  *   - link     : { day, type:'link',     title, url, label?, body? }
  *   - letter   : { day, type:'letter',   title, body, signature?, seal? }
  *   - carousel : { day, type:'carousel', title, items: [{ type:'image'|'video', src, caption? }, ...] }
+ *   - coupon   : { day, type:'coupon',   title, body, uses?: number, note? }
  */
 export const ADVENT_GIFTS = [
   { day: 1, type: 'image', title: '1 de enero', src: '/gifts/foto-01.jpeg', caption: 'FELIZ AÑO NUEVOOOO' },
@@ -29,7 +30,14 @@ export const ADVENT_GIFTS = [
       { type: 'image', src: '/gifts/foto-03-3.jpg', caption: 'Viajecito a Alicante' },
     ],
   },
-  { day: 4, type: 'audio', title: 'Día 4', src: '/gifts/audio-04.mp3', caption: 'Placeholder: una nota de voz.' },
+  {
+    day: 4,
+    type: 'coupon',
+    title: 'Día 4 · Vale especial',
+    body: 'Vale por lo que tú quieras 💖',
+    note: 'Puedes canjearlo cuando quieras. Tú eliges el plan, el capricho o lo que se te ocurra (dentro de ciertos límites).',
+    uses: 5,
+  },
   { day: 5, type: 'text', title: 'Día 5', body: 'Placeholder: vale por un abrazo gigante.' },
   { day: 6, type: 'text', title: 'Día 6', body: 'Placeholder: un recuerdo bonito de los dos.' },
   { day: 7, type: 'link', title: 'Día 7', url: 'https://example.com', label: 'Abrir sorpresa', body: 'Placeholder: un enlace especial.' },

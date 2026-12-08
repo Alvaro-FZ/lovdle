@@ -329,6 +329,113 @@ function CarouselGift({ gift }) {
   );
 }
 
+function CouponGift({ gift }) {
+  const totalUses = Math.max(1, Number(gift.uses) || 1);
+  const storageKey = `advent_coupon_v1_${gift.day}`;
+  const [redeemed, setRedeemed] = useState(() => {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      const n = raw ? Number(raw) : 0;
+      return Math.min(totalUses, Math.max(0, Number.isFinite(n) ? n : 0));
+    } catch {
+      return 0;
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem(storageKey, String(redeemed));
+  }, [storageKey, redeemed]);
+
+  const remaining = totalUses - redeemed;
+
+  const redeemOne = () => {
+    setRedeemed((n) => Math.min(totalUses, n + 1));
+  };
+
+  const undoOne = () => {
+    setRedeemed((n) => Math.max(0, n - 1));
+  };
+
+  return (
+    <div className="space-y-5">
+      <div className="relative overflow-hidden rounded-3xl border-2 border-amber-200 bg-gradient-to-br from-amber-50 via-white to-rose-50 p-6 md:p-7 shadow-sm">
+        <div className="absolute -top-6 -right-6 w-28 h-28 rounded-full bg-rose-100/70" />
+        <div className="absolute -bottom-8 -left-8 w-32 h-32 rounded-full bg-amber-100/70" />
+        <div className="relative">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold tracking-[0.22em] uppercase text-amber-600">Vale especial</p>
+              <h4 className="mt-2 text-2xl md:text-3xl font-bento-display font-bold text-slate-900">
+                {gift.body || 'Vale por lo que tú quieras'}
+              </h4>
+            </div>
+            <div className="shrink-0 w-14 h-14 rounded-2xl bg-white/80 border border-amber-200 flex items-center justify-center text-3xl shadow-sm">
+              🎟️
+            </div>
+          </div>
+
+          {gift.note && (
+            <p className="mt-4 text-slate-700 leading-relaxed">{gift.note}</p>
+          )}
+
+          <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/90 border border-amber-200 px-4 py-2 text-sm font-semibold text-amber-800">
+            <span>{remaining > 0 ? '✨' : '💞'}</span>
+            <span>
+              {remaining} de {totalUses} {totalUses === 1 ? 'uso disponible' : 'usos disponibles'}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-white border border-slate-200 rounded-2xl p-4 md:p-5">
+        <p className="text-sm font-semibold text-slate-700 mb-3">Marca un uso cuando lo canjees:</p>
+        <div className="grid grid-cols-5 gap-2 sm:gap-3">
+          {Array.from({ length: totalUses }, (_, i) => {
+            const used = i < redeemed;
+            return (
+              <div
+                key={i}
+                className={`aspect-square rounded-2xl border-2 flex flex-col items-center justify-center text-center transition-all ${
+                  used
+                    ? 'bg-rose-50 border-rose-200 text-rose-500'
+                    : 'bg-amber-50 border-amber-200 text-amber-700'
+                }`}
+              >
+                <span className="text-xl md:text-2xl">{used ? '💖' : '🎁'}</span>
+                <span className="text-[10px] md:text-xs font-semibold mt-1">{used ? 'Usado' : `${i + 1}`}</span>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={redeemOne}
+            disabled={remaining === 0}
+            className="px-4 py-2.5 rounded-xl text-white font-semibold shadow-sm transition-all hover:opacity-95 disabled:opacity-45 disabled:cursor-not-allowed"
+            style={{ backgroundImage: 'linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)' }}
+          >
+            Canjear 1 uso
+          </button>
+          <button
+            type="button"
+            onClick={undoOne}
+            disabled={redeemed === 0}
+            className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 font-semibold hover:bg-slate-50 disabled:opacity-45 disabled:cursor-not-allowed"
+          >
+            Deshacer
+          </button>
+        </div>
+
+        <p className="mt-3 text-xs text-slate-500">
+          El canje se guarda en este dispositivo.
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function GiftContent({ gift, onLetterRevealed }) {
   if (!gift) return null;
 
@@ -427,6 +534,9 @@ function GiftContent({ gift, onLetterRevealed }) {
 
     case 'carousel':
       return <CarouselGift gift={gift} />;
+
+    case 'coupon':
+      return <CouponGift gift={gift} />;
 
     default:
       return (
