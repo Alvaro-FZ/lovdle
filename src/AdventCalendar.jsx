@@ -3,6 +3,7 @@ import { ADVENT_GIFTS } from './adventGifts';
 
 const STORAGE_OPENED = 'advent_opened_v1';
 const STORAGE_TEST = 'advent_test_mode';
+const LETTER_TRANSITION_MS = 500;
 
 function loadOpened() {
   try {
@@ -53,7 +54,169 @@ function GiftMediaFallback({ label }) {
   );
 }
 
-function GiftContent({ gift }) {
+function LetterReadingPage({ gift }) {
+  return (
+    <div className="w-full max-w-4xl mx-auto px-4 sm:px-8 pt-2 pb-10 md:pt-4 md:pb-16">
+      <article className="w-full rounded-2xl border border-amber-100 bg-[#fffdf7] shadow-xl">
+        <div className="px-6 py-8 sm:px-10 sm:py-10 md:px-14 md:py-12">
+          <div className="flex items-center justify-between mb-8">
+            <p className="text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-amber-500">
+              Nochebuena
+            </p>
+            <span className="text-xl">{gift.seal || '💌'}</span>
+          </div>
+          <p className="text-slate-800 text-lg md:text-sm leading-[1.8] whitespace-pre-line font-[Georgia,serif]">
+            {gift.body || 'Escribe aquí tu carta...'}
+          </p>
+          {gift.signature && (
+            <p className="mt-10 text-right text-rose-500 font-semibold font-[Georgia,serif] italic">
+              {gift.signature}
+            </p>
+          )}
+        </div>
+      </article>
+    </div>
+  );
+}
+
+function LetterGift({ gift, onRevealed }) {
+  const [phase, setPhase] = useState('sealed'); // sealed | opening | revealed
+
+  const handleOpen = () => {
+    if (phase !== 'sealed') return;
+    setPhase('opening');
+    window.setTimeout(() => {
+      setPhase('revealed');
+      onRevealed();
+    }, 900);
+  };
+
+  const isOpening = phase === 'opening' || phase === 'revealed';
+  const isRevealed = phase === 'revealed';
+
+  return (
+    <div className="w-full flex flex-col items-center py-2">
+      <div className="w-full max-w-md mx-auto">
+        <div className="relative mx-auto" style={{ height: 360 }}>
+          {/* Letter paper */}
+          <div
+            className={`absolute left-1/2 ${isOpening ? 'z-40' : 'z-20'} w-[86%] rounded-xl border border-amber-100 bg-[#fffdf7] shadow-xl transition-all duration-700 ease-out`}
+            style={{
+              top: isRevealed ? 0 : isOpening ? 40 : 145,
+              transform: `translateX(-50%) ${isRevealed ? 'scale(1)' : isOpening ? 'scale(0.98)' : 'scale(0.96)'}`,
+              opacity: isOpening ? 1 : 0,
+            }}
+          >
+            <div className="px-6 py-6 md:px-7 md:py-7 min-h-[220px]">
+              <div className="flex items-center justify-between mb-4">
+                <p className="text-xs font-semibold tracking-[0.2em] uppercase text-amber-500">Nochebuena</p>
+                <span className="text-lg">{gift.seal || '💌'}</span>
+              </div>
+              <p className="text-slate-800 text-base md:text-lg leading-relaxed whitespace-pre-line font-[Georgia,serif]">
+                {gift.body || 'Escribe aquí tu carta...'}
+              </p>
+              {gift.signature && (
+                <p className="mt-6 text-right text-rose-500 font-semibold font-[Georgia,serif] italic">
+                  {gift.signature}
+                </p>
+              )}
+            </div>
+          </div>
+
+          {/* Envelope */}
+          <div className="absolute inset-x-0 bottom-0 z-30 mx-auto h-[220px]" style={{ perspective: 1200 }}>
+            {/* Back */}
+            <div className="absolute inset-0 rounded-b-2xl rounded-t-md bg-[#f3d7a6] border border-[#e7c98f] shadow-lg" />
+
+            {/* Inner shadow */}
+            <div className="absolute inset-x-3 top-3 h-24 rounded-md bg-[#e8c98a]" />
+
+            {/* Front pocket */}
+            <div
+              className="absolute inset-0 rounded-b-2xl rounded-t-md"
+              style={{
+                background: 'linear-gradient(180deg, #f8e3b8 0%, #efcf92 100%)',
+                clipPath: 'polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%)',
+                border: '1px solid #e7c98f',
+              }}
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background: 'linear-gradient(135deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 45%)',
+                clipPath: 'polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%)',
+                pointerEvents: 'none',
+              }}
+            />
+
+            {/* Flap */}
+            <div
+              className="absolute left-0 right-0 top-0 h-[120px] transition-transform duration-700 ease-in-out"
+              style={{
+                transformOrigin: 'top center',
+                transform: isOpening ? 'rotateX(180deg)' : 'rotateX(0deg)',
+                transformStyle: 'preserve-3d',
+                zIndex: isOpening ? 10 : 40,
+              }}
+            >
+              <div
+                className="absolute inset-0"
+                style={{
+                  background: 'linear-gradient(180deg, #f6ddb0 0%, #efcc8a 100%)',
+                  clipPath: 'polygon(0 0, 100% 0, 50% 100%)',
+                  borderTopLeftRadius: 6,
+                  borderTopRightRadius: 6,
+                  backfaceVisibility: 'hidden',
+                  filter: 'drop-shadow(0 2px 2px rgba(120,80,20,0.15))',
+                }}
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background: 'linear-gradient(180deg, #ecd39f 0%, #e4c485 100%)',
+                  clipPath: 'polygon(0 100%, 100% 100%, 50% 0)',
+                  transform: 'rotateX(180deg)',
+                  backfaceVisibility: 'hidden',
+                }}
+              />
+            </div>
+
+            {/* Seal / button */}
+            <button
+              type="button"
+              onClick={handleOpen}
+              disabled={isOpening}
+              className="absolute left-1/2 top-[72px] z-50 transition-all duration-500"
+              style={{
+                opacity: isOpening ? 0 : 1,
+                transform: `translateX(-50%) ${isOpening ? 'scale(0.5) translateY(-10px)' : 'scale(1)'}`,
+                pointerEvents: isOpening ? 'none' : 'auto',
+              }}
+              aria-label="Abrir carta"
+            >
+              <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-rose-400 to-red-500 text-2xl shadow-lg ring-4 ring-[#f6ddb0] hover:scale-105 active:scale-95 transition-transform animate-seal-pulse">
+                {gift.seal || '❤️'}
+              </span>
+            </button>
+
+            {/* Hint */}
+            <div
+              className="absolute inset-x-0 bottom-4 z-50 text-center transition-opacity duration-500"
+              style={{ opacity: isRevealed ? 0 : 1 }}
+            >
+              <p className="text-sm font-semibold text-amber-800/80">
+                {isOpening ? 'Abriendo...' : 'Toca el sello para abrir la carta'}
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
+function GiftContent({ gift, onLetterRevealed }) {
   if (!gift) return null;
 
   switch (gift.type) {
@@ -146,6 +309,9 @@ function GiftContent({ gift }) {
         </div>
       );
 
+    case 'letter':
+      return <LetterGift gift={gift} onRevealed={onLetterRevealed} />;
+
     default:
       return (
         <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-slate-700">
@@ -198,7 +364,22 @@ export default function AdventCalendar({ onExit }) {
   const [opened, setOpened] = useState(() => loadOpened());
   const [testMode, setTestMode] = useState(() => loadTestMode());
   const [selectedDay, setSelectedDay] = useState(null);
+  const [letterView, setLetterView] = useState('envelope');
+  const [isLetterReaderVisible, setIsLetterReaderVisible] = useState(false);
   const [notice, setNotice] = useState('');
+
+  useEffect(() => {
+    if (letterView !== 'transitioning') return undefined;
+    const showReaderTimer = window.setTimeout(() => setIsLetterReaderVisible(true), 50);
+    const finishTransitionTimer = window.setTimeout(
+      () => setLetterView('reading'),
+      LETTER_TRANSITION_MS + 50,
+    );
+    return () => {
+      window.clearTimeout(showReaderTimer);
+      window.clearTimeout(finishTransitionTimer);
+    };
+  }, [letterView]);
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 60_000);
@@ -220,6 +401,9 @@ export default function AdventCalendar({ onExit }) {
   }, []);
 
   const selectedGift = selectedDay ? giftsByDay.get(selectedDay) : null;
+  const isLetterTransitioning = selectedGift?.type === 'letter' && letterView === 'transitioning';
+  const isLetterReading = selectedGift?.type === 'letter' && letterView === 'reading';
+  const isLetterChanging = isLetterTransitioning || isLetterReading;
   const isDecember = now.getMonth() === 11;
   const today = now.getDate();
 
@@ -234,11 +418,17 @@ export default function AdventCalendar({ onExit }) {
       if (prev[day]) return prev;
       return { ...prev, [day]: new Date().toISOString() };
     });
+    setLetterView('envelope');
+    setIsLetterReaderVisible(false);
     setSelectedDay(day);
     setNotice('');
   };
 
-  const closeModal = () => setSelectedDay(null);
+  const closeModal = () => {
+    setSelectedDay(null);
+    setLetterView('envelope');
+    setIsLetterReaderVisible(false);
+  };
 
   const openedCount = Object.keys(opened).filter((k) => giftsByDay.has(Number(k))).length;
 
@@ -333,15 +523,30 @@ export default function AdventCalendar({ onExit }) {
 
       {selectedGift && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm"
+          className={
+            isLetterReading
+              ? 'fixed inset-0 z-50 overflow-y-auto bg-[#FFF8EF] transition-colors duration-500 ease-in-out'
+              : isLetterTransitioning
+                ? 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FFF8EF] transition-colors duration-500 ease-in-out'
+                : 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm transition-colors duration-500 ease-in-out'
+          }
           role="dialog"
           aria-modal="true"
-          aria-label={selectedGift.title}
+          aria-label={isLetterReading ? `Carta de ${selectedGift.title}` : selectedGift.title}
           onClick={(e) => {
-            if (e.target === e.currentTarget) closeModal();
+            if (!isLetterChanging && e.target === e.currentTarget) closeModal();
           }}
         >
-          <div className="w-full max-w-2xl max-h-[90vh] overflow-auto bg-white rounded-3xl shadow-2xl border border-amber-100 animate-modal-pop">
+          <div
+            className={
+              isLetterReading
+                ? 'hidden'
+                : isLetterTransitioning
+                  ? 'w-full max-w-2xl max-h-[90vh] overflow-auto bg-white rounded-3xl shadow-2xl border border-amber-100 transition-all duration-500 ease-in-out opacity-0 scale-95 pointer-events-none'
+                  : 'w-full max-w-2xl max-h-[90vh] overflow-auto bg-white rounded-3xl shadow-2xl border border-amber-100 animate-modal-pop'
+            }
+            aria-hidden={isLetterChanging}
+          >
             <div className="sticky top-0 bg-white/95 backdrop-blur-sm border-b border-amber-100 px-5 py-4 flex items-start justify-between gap-4 rounded-t-3xl">
               <div>
                 <p className="text-sm font-semibold text-amber-600 uppercase tracking-wide">
@@ -367,7 +572,10 @@ export default function AdventCalendar({ onExit }) {
             </div>
 
             <div className="p-5 md:p-6">
-              <GiftContent gift={selectedGift} />
+              <GiftContent
+                gift={selectedGift}
+                onLetterRevealed={() => setLetterView('transitioning')}
+              />
             </div>
 
             <div className="px-5 pb-5 md:px-6 md:pb-6 flex justify-end">
@@ -381,6 +589,30 @@ export default function AdventCalendar({ onExit }) {
               </button>
             </div>
           </div>
+
+          {isLetterChanging && (
+            <div
+              className={`fixed inset-0 z-[60] overflow-y-auto bg-[#FFF8EF] transition-all duration-500 ease-in-out ${
+                isLetterReaderVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'
+              }`}
+              aria-hidden={!isLetterReaderVisible}
+            >
+              <div className="min-h-screen flex flex-col">
+                <div className="sticky top-0 z-10 flex justify-end px-4 py-4 pointer-events-none">
+                  <button
+                    type="button"
+                    onClick={closeModal}
+                    className="pointer-events-auto w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-600 font-bold shadow-sm transition-colors"
+                    aria-label="Cerrar carta"
+                    tabIndex={isLetterReaderVisible ? 0 : -1}
+                  >
+                    ✕
+                  </button>
+                </div>
+                <LetterReadingPage gift={selectedGift} />
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>

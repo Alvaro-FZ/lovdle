@@ -9,11 +9,12 @@
  * También puedes usar URLs externas (https://...) en src/url.
  *
  * Tipos soportados:
- *   - text  : { day, type:'text',  title, body }
- *   - image : { day, type:'image', title, src, caption? }
- *   - video : { day, type:'video', title, src, caption? }
- *   - audio : { day, type:'audio', title, src, caption? }
- *   - link  : { day, type:'link',  title, url, label?, body? }
+ *   - text   : { day, type:'text',   title, body }
+ *   - image  : { day, type:'image',  title, src, caption? }
+ *   - video  : { day, type:'video',  title, src, caption? }
+ *   - audio  : { day, type:'audio',  title, src, caption? }
+ *   - link   : { day, type:'link',   title, url, label?, body? }
+ *   - letter : { day, type:'letter', title, body, signature?, seal? }
  */
 export const ADVENT_GIFTS = [
   { day: 1, type: 'text', title: 'Día 1', body: 'Placeholder: escribe aquí tu primera sorpresa 💌' },
@@ -39,5 +40,37 @@ export const ADVENT_GIFTS = [
   { day: 21, type: 'image', title: 'Día 21', src: '/gifts/foto-21.jpg', caption: 'Placeholder: foto.' },
   { day: 22, type: 'text', title: 'Día 22', body: 'Placeholder: un deseo para nosotros.' },
   { day: 23, type: 'video', title: 'Día 23', src: '/gifts/video-23.mp4', caption: 'Placeholder: vídeo.' },
-  { day: 24, type: 'text', title: 'Día 24', body: 'Placeholder: tu regalo grande de Nochebuena. ❤️' },
+  {
+    day: 24,
+    type: 'letter',
+    title: 'Día 24',
+    seal: '❤️',
+    body: `Para el amor de mi vida, 
+    
+    Tras una larga pelea con mi yo interno, he decidido escribir esta carta.
+    
+    Últimamente la vida nos ha dado golpes bajos, han habido noches de largas conversaciones, lágrimas y pensamientos que nos han torturado mentalmente por cosas que escapan a nuestro control.
+    Escribo esto después de una de esas noches, en las que he estado pensando en nosotros... en la vida... ni siquiera sé si leerás esto.
+    
+    El amor que siento por tí me ha ayudado a superar mis peores momentos y a disfrutar de mis mejores días, y me dás muchas razones para quererte:
+
+    Me has regalado sonrisas, amor, compañía, y tiempo de calidad. Me has abierto la puerta a tu vida, me has mostrado lugares hermosos que si no fuera por tí, ni siquiera sabría que existen.
+    Me has enseñado recetas riquísimas y gastronomías deliciosas.
+    Me has enseñado a ser mejor persona, más responsable y cada vez menos distraído.
+    Hasta las películas y series que me has mostrado me han enseñado a ver la vida desde otro punto de vista.
+    
+    Lo mejor de todo es que esto solo es el principio de nuestra historia, me hace mucha ilusión pensar en todo lo que nos queda por vivir.
+    
+    Todo en la vida tiene sus momentos, largos o cortos pero siempre terminan para que empiece algo nuevo.
+    Confío en que vamos a ser capaces de superar cualquier obstáculo, ante todo quiero que lo hagamos juntos.
+
+    Si te sientes triste, lee esta carta y recuerda que todo tiene su momento y su solución siempre.
+
+    Gracias por este año tan maravilloso, por mostrarme la vida de otra perspectiva y por llenar mi vida de felicidad.
+    De verdad eres lo mejor que me ha pasado en la vida, y el año que viene lo seguirás siendo.
+    
+    Para Patricia Andrea Lara Mendoza, muchas gracias por enseñarme que no soy la mejor persona del mundo, porque esa eres tú.
+    Te amo y te quiero con toda mi alma, te deseo lo mejor para el 2027.`,
+    signature: 'Con amor Álvaro',
+  },
 ];
