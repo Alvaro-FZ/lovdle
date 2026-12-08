@@ -9,20 +9,29 @@
  * También puedes usar URLs externas (https://...) en src/url.
  *
  * Tipos soportados:
- *   - text   : { day, type:'text',   title, body }
- *   - image  : { day, type:'image',  title, src, caption? }
- *   - video  : { day, type:'video',  title, src, caption? }
- *   - audio  : { day, type:'audio',  title, src, caption? }
- *   - link   : { day, type:'link',   title, url, label?, body? }
- *   - letter : { day, type:'letter', title, body, signature?, seal? }
+ *   - text     : { day, type:'text',     title, body }
+ *   - image    : { day, type:'image',    title, src, caption? }
+ *   - video    : { day, type:'video',    title, src, caption? }
+ *   - audio    : { day, type:'audio',    title, src, caption? }
+ *   - link     : { day, type:'link',     title, url, label?, body? }
+ *   - letter   : { day, type:'letter',   title, body, signature?, seal? }
+ *   - carousel : { day, type:'carousel', title, items: [{ type:'image'|'video', src, caption? }, ...] }
  */
 export const ADVENT_GIFTS = [
-  { day: 1, type: 'text', title: 'Día 1', body: 'Placeholder: escribe aquí tu primera sorpresa 💌' },
-  { day: 2, type: 'image', title: 'Día 2', src: '/gifts/foto-02.jpg', caption: 'Placeholder: una foto especial.' },
-  { day: 3, type: 'text', title: 'Día 3', body: 'Placeholder: un recuerdo bonito de los dos.' },
+  { day: 1, type: 'image', title: '1 de enero', src: '/gifts/foto-01.jpeg', caption: 'FELIZ AÑO NUEVOOOO' },
+  { day: 2, type: 'video', title: '18 de enero', src: '/gifts/video-02.mp4', caption: 'Pero que bonita eres 🩵' },
+  { day: 3,
+    type: 'carousel',
+    title: '1 de febrero',
+    items: [
+      { type: 'image', src: '/gifts/foto-03-1.jpg', caption: 'Viajecito a Alicante' },
+      { type: 'image', src: '/gifts/foto-03-2.jpg', caption: 'Viajecito a Alicante' },
+      { type: 'image', src: '/gifts/foto-03-3.jpg', caption: 'Viajecito a Alicante' },
+    ],
+  },
   { day: 4, type: 'audio', title: 'Día 4', src: '/gifts/audio-04.mp3', caption: 'Placeholder: una nota de voz.' },
   { day: 5, type: 'text', title: 'Día 5', body: 'Placeholder: vale por un abrazo gigante.' },
-  { day: 6, type: 'image', title: 'Día 6', src: '/gifts/foto-06.jpg', caption: 'Placeholder: otra foto juntos.' },
+  { day: 6, type: 'text', title: 'Día 6', body: 'Placeholder: un recuerdo bonito de los dos.' },
   { day: 7, type: 'link', title: 'Día 7', url: 'https://example.com', label: 'Abrir sorpresa', body: 'Placeholder: un enlace especial.' },
   { day: 8, type: 'text', title: 'Día 8', body: 'Placeholder: una razón por la que me gustas.' },
   { day: 9, type: 'video', title: 'Día 9', src: '/gifts/video-09.mp4', caption: 'Placeholder: un vídeo cortito.' },

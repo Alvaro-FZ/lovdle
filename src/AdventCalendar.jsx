@@ -112,7 +112,7 @@ function LetterGift({ gift, onRevealed }) {
                 <p className="text-xs font-semibold tracking-[0.2em] uppercase text-amber-500">Nochebuena</p>
                 <span className="text-lg">{gift.seal || '💌'}</span>
               </div>
-              <p className="text-slate-800 text-base md:text-lg leading-relaxed whitespace-pre-line font-[Georgia,serif]">
+              <p className="text-slate-800 text-base md:text-sm leading-relaxed whitespace-pre-line font-[Georgia,serif]">
                 {gift.body || 'Escribe aquí tu carta...'}
               </p>
               {gift.signature && (
@@ -216,6 +216,119 @@ function LetterGift({ gift, onRevealed }) {
   );
 }
 
+function CarouselGift({ gift }) {
+  const items = Array.isArray(gift.items) ? gift.items : [];
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    setIndex(0);
+  }, [gift.day]);
+
+  if (items.length === 0) {
+    return <GiftMediaFallback label="Añade items al carrusel en adventGifts.js" />;
+  }
+
+  const safeIndex = Math.min(index, items.length - 1);
+  const item = items[safeIndex];
+  const goPrev = () => setIndex((i) => (i - 1 + items.length) % items.length);
+  const goNext = () => setIndex((i) => (i + 1) % items.length);
+
+  return (
+    <div className="space-y-4">
+      <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+        <div className="min-h-[260px] md:min-h-[360px] flex items-center justify-center">
+          {item.type === 'video' ? (
+            item.src ? (
+              <video
+                key={`${gift.day}-${safeIndex}-${item.src}`}
+                controls
+                preload="metadata"
+                className="w-full max-h-[60vh] bg-black"
+                src={item.src}
+              >
+                Tu navegador no soporta vídeo.
+              </video>
+            ) : (
+              <div className="w-full p-4">
+                <GiftMediaFallback label="Vídeo no disponible todavía" />
+              </div>
+            )
+          ) : item.src ? (
+            <img
+              key={`${gift.day}-${safeIndex}-${item.src}`}
+              src={item.src}
+              alt={item.caption || `${gift.title} ${safeIndex + 1}`}
+              className="w-full max-h-[60vh] object-contain bg-slate-100"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+                const fallback = e.currentTarget.nextElementSibling;
+                if (fallback) fallback.style.display = 'block';
+              }}
+            />
+          ) : (
+            <div className="w-full p-4">
+              <GiftMediaFallback label="Imagen no disponible todavía" />
+            </div>
+          )}
+          {item.type !== 'video' && item.src && (
+            <div style={{ display: 'none' }} className="w-full p-4">
+              <GiftMediaFallback label="Imagen no disponible todavía" />
+            </div>
+          )}
+        </div>
+
+        {items.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={goPrev}
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-700 shadow-md border border-slate-200 font-bold"
+              aria-label="Anterior"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-700 shadow-md border border-slate-200 font-bold"
+              aria-label="Siguiente"
+            >
+              ›
+            </button>
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/55 text-white text-xs font-semibold">
+              {safeIndex + 1} / {items.length}
+            </div>
+          </>
+        )}
+      </div>
+
+      {items.length > 1 && (
+        <div className="flex items-center justify-center gap-2">
+          {items.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => setIndex(i)}
+              className={`w-2.5 h-2.5 rounded-full transition-all ${
+                i === safeIndex ? 'bg-amber-500 scale-110' : 'bg-slate-300 hover:bg-slate-400'
+              }`}
+              aria-label={`Ir al elemento ${i + 1}`}
+            />
+          ))}
+        </div>
+      )}
+
+      <div className="text-center min-h-[1.5rem]">
+        {item.caption ? (
+          <p className="text-slate-600">{item.caption}</p>
+        ) : (
+          <p className="text-slate-400 text-sm">{item.type === 'video' ? 'Vídeo' : 'Foto'} {safeIndex + 1}</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function GiftContent({ gift, onLetterRevealed }) {
   if (!gift) return null;
 
@@ -223,8 +336,8 @@ function GiftContent({ gift, onLetterRevealed }) {
     case 'text':
       return (
         <div className="bg-amber-50 border border-amber-100 rounded-2xl p-6">
-          <p className="text-lg md:text-xl text-slate-800 leading-relaxed whitespace-pre-line">
-            {gift.body}
+          <p className="text-sm md:text-sm text-slate-800 leading-relaxed whitespace-pre-line">
+            
           </p>
         </div>
       );
@@ -310,7 +423,10 @@ function GiftContent({ gift, onLetterRevealed }) {
       );
 
     case 'letter':
-      return <LetterGift gift={gift} onRevealed={onLetterRevealed} />;
+      return <LetterGift gift={gift} />;
+
+    case 'carousel':
+      return <CarouselGift gift={gift} />;
 
     default:
       return (
@@ -549,12 +665,9 @@ export default function AdventCalendar({ onExit }) {
           >
             <div className="sticky top-0 bg-white/95 backdrop-blur-sm border-b border-amber-100 px-5 py-4 flex items-start justify-between gap-4 rounded-t-3xl">
               <div>
-                <p className="text-sm font-semibold text-amber-600 uppercase tracking-wide">
-                  Día {selectedGift.day} de diciembre
+                <p className="text-xl font-semibold text-amber-600 uppercase tracking-wide">
+                  {selectedGift.title || ` ${selectedGift.day} de diciembre`}
                 </p>
-                <h3 className="text-2xl font-bento-display font-bold text-slate-900">
-                  {selectedGift.title}
-                </h3>
                 {opened[selectedGift.day] && (
                   <p className="text-xs text-slate-500 mt-1">
                     Abierto el {formatOpenedAt(opened[selectedGift.day])}
