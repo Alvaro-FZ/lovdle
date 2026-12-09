@@ -66,7 +66,7 @@ export const ADVENT_GIFTS = [
       { type: 'video', src: '/gifts/video-09-1.mp4', caption: 'El mejor baile de mi vida' },
     ],
    },
-  { day: 10, type: 'text', title: 'Día 10', body: 'Placeholder: un plan que quiero hacer contigo.' },
+  { day: 10, type: 'image', title: 'Flores para mi amor', src: '/gifts/foto-10.jpeg', caption: 'Si no las has recibido aún, te las debo :3' },
   { day: 11, type: 'image', title: 'Día 11', src: '/gifts/foto-11.jpg', caption: 'Placeholder: un momento favorito.' },
   { day: 12, type: 'audio', title: 'Día 12', src: '/gifts/audio-12.mp3', caption: 'Placeholder: una canción o audio.' },
   { day: 13, type: 'text', title: 'Día 13', body: 'Placeholder: mensaje sorpresa.' },
