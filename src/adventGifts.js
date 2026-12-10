@@ -67,7 +67,6 @@ export const ADVENT_GIFTS = [
     ],
    },
   { day: 10, type: 'image', title: 'Flores para mi amor', src: '/gifts/foto-10.jpeg', caption: 'Si no las has recibido aún, te las debo :3' },
-  { day: 12, type: 'image', title: 'Día 11', src: '/gifts/foto-11.jpg', caption: 'Placeholder: un momento favorito.' },
   { day: 11, type: 'carousel', title: 'Mención honorífica', items: [
       { type: 'audio', src: '/gifts/foto-11-1.jpg', caption: 'Sesión intensiva de lengüita' },
       { type: 'audio', src: '/gifts/foto-11-2.jpeg', caption: 'Sesión intensiva de lengüita' },
@@ -87,17 +86,18 @@ export const ADVENT_GIFTS = [
       { type: 'audio', src: '/gifts/foto-11-16.jpg', caption: 'Sesión intensiva de lengüita' },
     ],
    },
-  { day: 13, type: 'text', title: 'Día 13', body: 'Placeholder: mensaje sorpresa.' },
-  { day: 14, type: 'image', title: 'Día 14', src: '/gifts/foto-14.jpg', caption: 'Placeholder: foto.' },
-  { day: 15, type: 'link', title: 'Día 15', url: 'https://example.com', label: 'Ver sorpresa', body: 'Placeholder: enlace a algo bonito.' },
-  { day: 16, type: 'text', title: 'Día 16', body: 'Placeholder: vale por elegir la película.' },
-  { day: 17, type: 'video', title: 'Día 17', src: '/gifts/video-17.mp4', caption: 'Placeholder: vídeo.' },
-  { day: 18, type: 'image', title: 'Día 18', src: '/gifts/foto-18.jpg', caption: 'Placeholder: foto.' },
-  { day: 19, type: 'text', title: 'Día 19', body: 'Placeholder: algo que admiro de ti.' },
-  { day: 20, type: 'audio', title: 'Día 20', src: '/gifts/audio-20.mp3', caption: 'Placeholder: audio.' },
-  { day: 21, type: 'image', title: 'Día 21', src: '/gifts/foto-21.jpg', caption: 'Placeholder: foto.' },
-  { day: 22, type: 'text', title: 'Día 22', body: 'Placeholder: un deseo para nosotros.' },
-  { day: 23, type: 'video', title: 'Día 23', src: '/gifts/video-23.mp4', caption: 'Placeholder: vídeo.' },
+  { day: 12, type: 'image', title: 'Día 12', src: '/gifts/foto-12.jpg', caption: 'Placeholder: un momento favorito.' }, // JUNIO
+  { day: 13, type: 'text', title: 'Día 13', body: 'Placeholder: mensaje sorpresa.' }, // JULIO
+  { day: 14, type: 'image', title: 'Día 14', src: '/gifts/foto-14.jpg', caption: 'Placeholder: foto.' }, // JULIO
+  { day: 15, type: 'link', title: 'Día 15', url: 'https://example.com', label: 'Ver sorpresa', body: 'Placeholder: enlace a algo bonito.' }, // AGOSTO
+  { day: 16, type: 'text', title: 'Día 16', body: 'Placeholder: vale por elegir la película.' }, // AGOSTO
+  { day: 17, type: 'video', title: 'Día 17', src: '/gifts/video-17.mp4', caption: 'Placeholder: vídeo.' }, // SEPTIEMBRE
+  { day: 18, type: 'image', title: 'Día 18', src: '/gifts/foto-18.jpg', caption: 'Placeholder: foto.' }, // SEPTIEMBRE
+  { day: 19, type: 'text', title: 'Día 19', body: 'Placeholder: algo que admiro de ti.' }, // OCTUBRE
+  { day: 20, type: 'audio', title: 'Día 20', src: '/gifts/audio-20.mp3', caption: 'Placeholder: audio.' }, // OCTUBRE
+  { day: 21, type: 'image', title: 'Día 21', src: '/gifts/foto-21.jpg', caption: 'Placeholder: foto.' }, // NOVIEMBRE
+  { day: 22, type: 'text', title: 'Día 22', body: 'Placeholder: un deseo para nosotros.' }, // NOVIEMBRE
+  { day: 23, type: 'video', title: 'Día 23', src: '/gifts/video-23.mp4', caption: 'Placeholder: vídeo.' }, // DICIEMBRE
   {
     day: 24,
     type: 'letter',
@@ -130,5 +130,5 @@ export const ADVENT_GIFTS = [
     Para Patricia Andrea Lara Mendoza, muchas gracias por enseñarme que no soy la mejor persona del mundo, porque esa eres tú.
     Te amo y te quiero con toda mi alma, te deseo lo mejor para el 2027.`,
     signature: 'Con amor Álvaro',
-  },
+  }, // DICIEMBRE
 ];
