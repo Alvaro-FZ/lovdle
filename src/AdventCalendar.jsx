@@ -741,11 +741,6 @@ export default function AdventCalendar({ onExit }) {
             );
           })}
         </div>
-
-        <p className="text-xs text-slate-500 text-center">
-          Consejo: coloca tus archivos en <code className="bg-white/80 px-1 rounded">public/gifts/</code> y actualiza{' '}
-          <code className="bg-white/80 px-1 rounded">src/adventGifts.js</code>.
-        </p>
       </div>
 
       {selectedGift && (
