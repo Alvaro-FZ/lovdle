@@ -86,7 +86,13 @@ export const ADVENT_GIFTS = [
       { type: 'audio', src: '/gifts/foto-11-16.jpg', caption: 'Sesión intensiva de lengüita' },
     ],
    },
-  { day: 12, type: 'image', title: 'Día 12', src: '/gifts/foto-12.jpg', caption: 'Placeholder: un momento favorito.' }, // JUNIO
+  { day: 12, type: 'carousel', title: 'Junio contigo 🩵', items: [
+      { type: 'audio', src: '/gifts/foto-12-1.jpg', caption: 'Te amo' },
+      { type: 'audio', src: '/gifts/foto-12-2.jpeg', caption: 'Si lees esto' },
+      { type: 'audio', src: '/gifts/foto-12-3.jpg', caption: 'Dime' },
+      { type: 'audio', src: '/gifts/foto-12-4.jpg', caption: 'Que soy un caracolito lindo' },
+    ],
+  },
   { day: 13, type: 'text', title: 'Día 13', body: 'Placeholder: mensaje sorpresa.' }, // JULIO
   { day: 14, type: 'image', title: 'Día 14', src: '/gifts/foto-14.jpg', caption: 'Placeholder: foto.' }, // JULIO
   { day: 15, type: 'link', title: 'Día 15', url: 'https://example.com', label: 'Ver sorpresa', body: 'Placeholder: enlace a algo bonito.' }, // AGOSTO
@@ -130,5 +136,5 @@ export const ADVENT_GIFTS = [
     Para Patricia Andrea Lara Mendoza, muchas gracias por enseñarme que no soy la mejor persona del mundo, porque esa eres tú.
     Te amo y te quiero con toda mi alma, te deseo lo mejor para el 2027.`,
     signature: 'Con amor Álvaro',
-  }, // DICIEMBRE
+  }, // DICIEMBREss
 ];
