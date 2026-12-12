@@ -2,35 +2,36 @@
  * Calendario de adviento: 24 sorpresas (1 por día de diciembre).
  *
  * Coloca tus archivos en: public/gifts/
- *   - Imágenes:  public/gifts/foto-01.jpg  -> src: '/gifts/foto-01.jpg'
- *   - Vídeos:    public/gifts/video-01.mp4 -> src: '/gifts/video-01.mp4'
- *   - Audios:    public/gifts/audio-01.mp3 -> src: '/gifts/audio-01.mp3'
+ *   - Imágenes:  public/gifts/dia-01/foto-01.jpg  -> src: '/gifts/dia-01/foto-01.jpg'
+ *   - Vídeos:    public/gifts/dia-01/video-01.mp4 -> src: '/gifts/dia-01/video-01.mp4'
+ *   - Audios:    public/gifts/dia-01/audio-01.mp3 -> src: '/gifts/dia-01/audio-01.mp3'
  *
  * También puedes usar URLs externas (https://...) en src/url.
  *
  * Tipos soportados:
- *   - text     : { day, type:'text',     title, body }
- *   - image    : { day, type:'image',    title, src, caption? }
- *   - video    : { day, type:'video',    title, src, caption? }
- *   - audio    : { day, type:'audio',    title, src, caption? }
- *   - link     : { day, type:'link',     title, url, label?, body? }
- *   - letter   : { day, type:'letter',   title, body, signature?, seal? }
- *   - carousel : { day, type:'carousel', title, items: [{ type:'image'|'video', src, caption? }, ...] }
- *   - coupon   : { day, type:'coupon',   title, body, uses?: number, note? }
+ *   - text       : { day, type:'text',       title, body }
+ *   - image      : { day, type:'image',      title, src, caption? }
+ *   - video      : { day, type:'video',      title, src, caption? }
+ *   - audio      : { day, type:'audio',      title, src, caption? }
+ *   - link       : { day, type:'link',       title, url, label?, body? }
+ *   - letter     : { day, type:'letter',     title, body, signature?, seal? }
+ *   - carousel   : { day, type:'carousel',   title, items: [{ type:'image'|'video', src, caption? }, ...] }
+ *   - coupon     : { day, type:'coupon',     title, body, uses?: number, note? }
+ *   - kiss-timer : { day, type:'kiss-timer', title, body? }
  */
 export const ADVENT_GIFTS = [
-  { day: 1, type: 'image', title: '1 de enero', src: '/gifts/foto-01.jpeg', caption: 'FELIZ AÑO NUEVOOOO' },
-  { day: 2, type: 'video', title: '18 de enero', src: '/gifts/video-02.mp4', caption: 'Pero que bonita eres 🩵' },
+  { day: 1, type: 'image', title: '1 de enero', src: '/gifts/dia-01/foto-01.jpeg', caption: 'FELIZ AÑO NUEVOOOO' },
+  { day: 2, type: 'video', title: '18 de enero', src: '/gifts/dia-02/video-02.mp4', caption: 'Pero que bonita eres 🩵' },
   { day: 3,
     type: 'carousel',
     title: '1 de febrero',
     items: [
-      { type: 'image', src: '/gifts/foto-03-1.jpg', caption: 'Viajecito a Alicante' },
-      { type: 'image', src: '/gifts/foto-03-2.jpg', caption: 'Viajecito a Alicante' },
-      { type: 'image', src: '/gifts/foto-03-3.jpg', caption: 'Viajecito a Alicante' },
+      { type: 'image', src: '/gifts/dia-03/foto-03-1.jpg', caption: 'Viajecito a Alicante' },
+      { type: 'image', src: '/gifts/dia-03/foto-03-2.jpg', caption: 'Viajecito a Alicante' },
+      { type: 'image', src: '/gifts/dia-03/foto-03-3.jpg', caption: 'Viajecito a Alicante' },
     ],
   },
-  { day: 4, type: 'image', title: '4 de febrero', src: '/gifts/foto-04.png', caption: 'Empecé a hacer tu sorpresa de San Valentín' },
+  { day: 4, type: 'image', title: '4 de febrero', src: '/gifts/dia-04/foto-04.png', caption: 'Empecé a hacer tu sorpresa de San Valentín' },
   { day: 5,
     type: 'coupon',
     title: 'Día 5 · Vale especial',
@@ -39,15 +40,15 @@ export const ADVENT_GIFTS = [
     uses: 5,
   },
   { day: 6, type: 'carousel', title: '15 de marzo', items: [
-      { type: 'image', src: '/gifts/foto-06-1.jpg', caption: 'Día de picnic' },
-      { type: 'image', src: '/gifts/foto-06-2.jpg', caption: 'Día de picnic' },
-      { type: 'image', src: '/gifts/foto-06-3.jpg', caption: 'Día de picnic' },
-      { type: 'image', src: '/gifts/foto-06-4.jpg', caption: 'Día de picnic' },
+      { type: 'image', src: '/gifts/dia-06/foto-06-1.jpg', caption: 'Día de picnic' },
+      { type: 'image', src: '/gifts/dia-06/foto-06-2.jpg', caption: 'Día de picnic' },
+      { type: 'image', src: '/gifts/dia-06/foto-06-3.jpg', caption: 'Día de picnic' },
+      { type: 'image', src: '/gifts/dia-06/foto-06-4.jpg', caption: 'Día de picnic' },
     ],
   },
   { day: 7, type: 'carousel', title: '4 de abril', items: [
-      { type: 'image', src: '/gifts/foto-07-1.jpg', caption: 'Al observatoriooo' },
-      { type: 'image', src: '/gifts/foto-07-2.jpg', caption: 'Al observatoriooo' },
+      { type: 'image', src: '/gifts/dia-07/foto-07-1.jpg', caption: 'Al observatoriooo' },
+      { type: 'image', src: '/gifts/dia-07/foto-07-2.jpg', caption: 'Al observatoriooo' },
     ],
   },
   { day: 8,
@@ -58,60 +59,85 @@ export const ADVENT_GIFTS = [
     uses: 1,
   },
   { day: 9, type: 'carousel', title: 'Remix', items: [
-      { type: 'image', src: '/gifts/foto-09-1.jpg', caption: 'En Italia 🥲' },
-      { type: 'image', src: '/gifts/foto-09-2.jpeg', caption: 'Uña pintadaaa' },
-      { type: 'image', src: '/gifts/foto-09-3.jpg', caption: 'Mayamis jijijji' },
-      { type: 'image', src: '/gifts/foto-09-4.jpg', caption: 'No preguntes :3' },
-      { type: 'image', src: '/gifts/foto-09-5.jpg', caption: 'En San Isidro' },
-      { type: 'video', src: '/gifts/video-09-1.mp4', caption: 'El mejor baile de mi vida' },
+      { type: 'image', src: '/gifts/dia-09/foto-09-1.jpg', caption: 'En Italia 🥲' },
+      { type: 'image', src: '/gifts/dia-09/foto-09-2.jpeg', caption: 'Uña pintadaaa' },
+      { type: 'image', src: '/gifts/dia-09/foto-09-3.jpg', caption: 'Mayamis jijijji' },
+      { type: 'image', src: '/gifts/dia-09/foto-09-4.jpg', caption: 'No preguntes :3' },
+      { type: 'image', src: '/gifts/dia-09/foto-09-5.jpg', caption: 'En San Isidro' },
+      { type: 'video', src: '/gifts/dia-09/video-09-1.mp4', caption: 'El mejor baile de mi vida' },
     ],
    },
-  { day: 10, type: 'image', title: 'Flores para mi amor', src: '/gifts/foto-10.jpeg', caption: 'Si no las has recibido aún, te las debo :3' },
+  { day: 10, type: 'image', title: 'Flores para mi amor', src: '/gifts/dia-10/foto-10.jpeg', caption: 'Si no las has recibido aún, te las debo :3' },
   { day: 11, type: 'carousel', title: 'Mención honorífica', items: [
-      { type: 'image', src: '/gifts/foto-11-1.jpg', caption: 'Sesión intensiva de lengüita' },
-      { type: 'image', src: '/gifts/foto-11-2.jpeg', caption: 'Sesión intensiva de lengüita' },
-      { type: 'image', src: '/gifts/foto-11-3.jpg', caption: 'Sesión intensiva de lengüita' },
-      { type: 'image', src: '/gifts/foto-11-4.jpeg', caption: 'Sesión intensiva de lengüita' },
-      { type: 'image', src: '/gifts/foto-11-5.jpeg', caption: 'Sesión intensiva de lengüita' },
-      { type: 'image', src: '/gifts/foto-11-6.jpeg', caption: 'Sesión intensiva de lengüita' },
-      { type: 'image', src: '/gifts/foto-11-7.jpg', caption: 'Sesión intensiva de lengüita' },
-      { type: 'image', src: '/gifts/foto-11-8.jpeg', caption: 'Sesión intensiva de lengüita' },
-      { type: 'image', src: '/gifts/foto-11-9.jpg', caption: 'Sesión intensiva de lengüita' },
-      { type: 'image', src: '/gifts/foto-11-10.jpeg', caption: 'Sesión intensiva de lengüita' },
-      { type: 'image', src: '/gifts/foto-11-11.jpg', caption: 'Sesión intensiva de lengüita' },
-      { type: 'image', src: '/gifts/foto-11-12.jpg', caption: 'Sesión intensiva de lengüita' },
-      { type: 'image', src: '/gifts/foto-11-13.JPG', caption: 'Sesión intensiva de lengüita' },
-      { type: 'image', src: '/gifts/foto-11-14.jpg', caption: 'Sesión intensiva de lengüita' },
-      { type: 'image', src: '/gifts/foto-11-15.jpg', caption: 'Sesión intensiva de lengüita' },
-      { type: 'image', src: '/gifts/foto-11-16.jpg', caption: 'Sesión intensiva de lengüita' },
+      { type: 'image', src: '/gifts/dia-11/foto-11-1.jpg', caption: 'Sesión intensiva de lengüita' },
+      { type: 'image', src: '/gifts/dia-11/foto-11-2.jpeg', caption: 'Sesión intensiva de lengüita' },
+      { type: 'image', src: '/gifts/dia-11/foto-11-3.jpg', caption: 'Sesión intensiva de lengüita' },
+      { type: 'image', src: '/gifts/dia-11/foto-11-4.jpeg', caption: 'Sesión intensiva de lengüita' },
+      { type: 'image', src: '/gifts/dia-11/foto-11-5.jpeg', caption: 'Sesión intensiva de lengüita' },
+      { type: 'image', src: '/gifts/dia-11/foto-11-6.jpeg', caption: 'Sesión intensiva de lengüita' },
+      { type: 'image', src: '/gifts/dia-11/foto-11-7.jpg', caption: 'Sesión intensiva de lengüita' },
+      { type: 'image', src: '/gifts/dia-11/foto-11-8.jpeg', caption: 'Sesión intensiva de lengüita' },
+      { type: 'image', src: '/gifts/dia-11/foto-11-9.jpg', caption: 'Sesión intensiva de lengüita' },
+      { type: 'image', src: '/gifts/dia-11/foto-11-10.jpeg', caption: 'Sesión intensiva de lengüita' },
+      { type: 'image', src: '/gifts/dia-11/foto-11-11.jpg', caption: 'Sesión intensiva de lengüita' },
+      { type: 'image', src: '/gifts/dia-11/foto-11-12.jpg', caption: 'Sesión intensiva de lengüita' },
+      { type: 'image', src: '/gifts/dia-11/foto-11-13.JPG', caption: 'Sesión intensiva de lengüita' },
+      { type: 'image', src: '/gifts/dia-11/foto-11-14.jpg', caption: 'Sesión intensiva de lengüita' },
+      { type: 'image', src: '/gifts/dia-11/foto-11-15.jpg', caption: 'Sesión intensiva de lengüita' },
+      { type: 'image', src: '/gifts/dia-11/foto-11-16.jpg', caption: 'Sesión intensiva de lengüita' },
     ],
    },
   { day: 12, type: 'carousel', title: 'Junio contigo 🩵', items: [
-      { type: 'image', src: '/gifts/foto-12-1.jpg', caption: 'Te amo' },
-      { type: 'image', src: '/gifts/foto-12-2.jpeg', caption: 'Si lees esto' },
-      { type: 'image', src: '/gifts/foto-12-3.jpg', caption: 'Dime' },
-      { type: 'image', src: '/gifts/foto-12-4.jpg', caption: 'Que soy un caracolito lindo' },
+      { type: 'image', src: '/gifts/dia-12/foto-12-1.jpg', caption: 'Te amo' },
+      { type: 'image', src: '/gifts/dia-12/foto-12-2.jpeg', caption: 'Si lees esto' },
+      { type: 'image', src: '/gifts/dia-12/foto-12-3.jpg', caption: 'Dime' },
+      { type: 'image', src: '/gifts/dia-12/foto-12-4.jpg', caption: 'Que soy un caracolito lindo' },
     ],
   },
   { day: 13, type: 'carousel', title: '11 de julio', items: [
-      { type: 'image', src: '/gifts/foto-13-1.JPG', caption: 'Me encanta esta foto' },
-      { type: 'image', src: '/gifts/foto-13-2.JPG', caption: 'Y esta también' },
-      { type: 'video', src: '/gifts/video-13-1.mp4', caption: 'Dios quería que no fueramos a ver lavandas' },
-      { type: 'image', src: '/gifts/foto-13-3.JPG', caption: 'Que bonitos somos en verdad' },
-      { type: 'image', src: '/gifts/foto-13-4.JPG', caption: 'AAYYYYYY 🤭' },
-      { type: 'video', src: '/gifts/video-13-2.mp4', caption: 'A este qué le pasa?' },
+      { type: 'image', src: '/gifts/dia-13/foto-13-1.JPG', caption: 'Me encanta esta foto' },
+      { type: 'image', src: '/gifts/dia-13/foto-13-2.JPG', caption: 'Y esta también' },
+      { type: 'video', src: '/gifts/dia-13/video-13-1.mp4', caption: 'Dios quería que no fueramos a ver lavandas' },
+      { type: 'image', src: '/gifts/dia-13/foto-13-3.JPG', caption: 'Que bonitos somos en verdad' },
+      { type: 'image', src: '/gifts/dia-13/foto-13-4.JPG', caption: 'AAYYYYYY 🤭' },
+      { type: 'video', src: '/gifts/dia-13/video-13-2.mp4', caption: 'A este qué le pasa?' },
     ],
   }, // JULIO
-  { day: 14, type: 'image', title: 'Día 14', src: '/gifts/foto-14.jpg', caption: 'Placeholder: foto.' }, // JULIO
-  { day: 15, type: 'link', title: 'Día 15', url: 'https://example.com', label: 'Ver sorpresa', body: 'Placeholder: enlace a algo bonito.' }, // AGOSTO
-  { day: 16, type: 'text', title: 'Día 16', body: 'Placeholder: vale por elegir la película.' }, // AGOSTO
-  { day: 17, type: 'video', title: 'Día 17', src: '/gifts/video-17.mp4', caption: 'Placeholder: vídeo.' }, // SEPTIEMBRE
-  { day: 18, type: 'image', title: 'Día 18', src: '/gifts/foto-18.jpg', caption: 'Placeholder: foto.' }, // SEPTIEMBRE
+  {
+    day: 14,
+    type: 'kiss-timer',
+    title: 'Día 14 · Reto del beso',
+    body: 'Elige el tiempo, confirma... tengo que correr a darte un beso antes de que llegue a cero.',
+  }, // JULIO
+  { day: 15, type: 'carousel', title: '12 de agosto', items: [
+      { type: 'image', src: '/gifts/dia-15/foto-15-1.webp', caption: 'Día de eclipse 🌌' },
+      { type: 'image', src: '/gifts/dia-15/foto-15-2.JPG', caption: 'Día de eclipse 🌌' },
+      { type: 'image', src: '/gifts/dia-15/foto-15-3.JPG', caption: 'Día de eclipse 🌌' },
+      { type: 'image', src: '/gifts/dia-15/foto-15-4.JPG', caption: 'Día de eclipse 🌌' },
+      { type: 'image', src: '/gifts/dia-15/foto-15-5.JPG', caption: 'Día de eclipse 🌌' },
+      { type: 'video', src: '/gifts/dia-15/video-15-1.mp4', caption: 'Día de eclipse 🌌' },
+      { type: 'video', src: '/gifts/dia-15/video-15-2.mp4', caption: 'Día de eclipse 🌌' },
+      { type: 'video', src: '/gifts/dia-15/video-15-3.mp4', caption: 'Momento gatito' },
+    ] }, // AGOSTO
+  { day: 16, type: 'carousel', title: 'Día 16', items: [
+      { type: 'image', src: '/gifts/dia-16/foto-16-1.jpg', caption: 'Placeholder: foto.' },
+      { type: 'image', src: '/gifts/dia-16/foto-16-2.jpg', caption: 'Placeholder: foto.' },
+      { type: 'image', src: '/gifts/dia-16/foto-16-3.webp', caption: 'Placeholder: foto.' },
+      { type: 'image', src: '/gifts/dia-16/foto-16-4.jpg', caption: 'Placeholder: foto.' },
+      { type: 'image', src: '/gifts/dia-16/foto-16-5.jpg', caption: 'Placeholder: foto.' },
+      { type: 'image', src: '/gifts/dia-16/foto-16-6.jpg', caption: 'Placeholder: foto.' },
+      { type: 'image', src: '/gifts/dia-16/foto-16-7.jpg', caption: 'Placeholder: foto.' },
+      { type: 'image', src: '/gifts/dia-16/foto-16-8.jpg', caption: 'Placeholder: foto.' },
+      { type: 'video', src: '/gifts/dia-16/video-16-1.mp4', caption: 'Placeholder: video.' },
+      { type: 'video', src: '/gifts/dia-16/video-16-2.mp4', caption: 'Placeholder: video.' },
+    ] }, // AGOSTO
+  { day: 17, type: 'video', title: 'Día 17', src: '/gifts/dia-17/video-17.mp4', caption: 'Placeholder: vídeo.' }, // SEPTIEMBRE
+  { day: 18, type: 'image', title: 'Día 18', src: '/gifts/dia-18/foto-18.jpg', caption: 'Placeholder: foto.' }, // SEPTIEMBRE
   { day: 19, type: 'text', title: 'Día 19', body: 'Placeholder: algo que admiro de ti.' }, // OCTUBRE
-  { day: 20, type: 'audio', title: 'Día 20', src: '/gifts/audio-20.mp3', caption: 'Placeholder: audio.' }, // OCTUBRE
-  { day: 21, type: 'image', title: 'Día 21', src: '/gifts/foto-21.jpg', caption: 'Placeholder: foto.' }, // NOVIEMBRE
+  { day: 20, type: 'audio', title: 'Día 20', src: '/gifts/dia-20/audio-20.mp3', caption: 'Placeholder: audio.' }, // OCTUBRE
+  { day: 21, type: 'image', title: 'Día 21', src: '/gifts/dia-21/foto-21.jpg', caption: 'Placeholder: foto.' }, // NOVIEMBRE
   { day: 22, type: 'text', title: 'Día 22', body: 'Placeholder: un deseo para nosotros.' }, // NOVIEMBRE
-  { day: 23, type: 'video', title: 'Día 23', src: '/gifts/video-23.mp4', caption: 'Placeholder: vídeo.' }, // DICIEMBRE
+  { day: 23, type: 'video', title: 'Día 23', src: '/gifts/dia-23/video-23.mp4', caption: 'Placeholder: vídeo.' }, // DICIEMBRE
   {
     day: 24,
     type: 'letter',

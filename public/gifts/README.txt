@@ -1,17 +1,9 @@
-Coloca aquí los archivos del calendario de adviento.
+Coloca aquí los archivos del calendario de adviento, organizados por día.
 
-Nombres de ejemplo (puedes cambiarlos, pero actualiza src/adventGifts.js):
-- foto-02.jpg
-- audio-04.mp3
-- foto-06.jpg
-- video-09.mp4
-- foto-11.jpg
-- audio-12.mp3
-- foto-14.jpg
-- video-17.mp4
-- foto-18.jpg
-- audio-20.mp3
-- foto-21.jpg
-- video-23.mp4
+Estructura:
+- public/gifts/dia-01/foto-01.jpg
+- public/gifts/dia-02/video-02.mp4
+- public/gifts/dia-09/foto-09-1.jpg
+etc.
 
-Estos archivos se sirven con la web (ruta /gifts/...).
+En src/adventGifts.js usa rutas tipo: /gifts/dia-01/foto-01.jpg

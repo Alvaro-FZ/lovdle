@@ -436,15 +436,218 @@ function CouponGift({ gift }) {
   );
 }
 
-function GiftContent({ gift, onLetterRevealed }) {
+function KissTimerGift({ gift, testMode }) {
+  const options = [
+    { seconds: 5, label: '5 s', distance: 'A unos pasos: nada de estar ya al lado.' },
+    { seconds: 10, label: '10 s', distance: 'Al otro lado de la habitación: toca correr de verdad.' },
+    { seconds: 15, label: '15 s', distance: 'Desde fuera de la habitación (a la vista): Modo Forest Gump.' },
+  ];
+  const storageKey = `advent_kiss_timer_v2_${gift.day}`;
+
+  const loadState = () => {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      if (!raw) return { results: {}, running: null };
+      const parsed = JSON.parse(raw);
+      return {
+        results: parsed && typeof parsed.results === 'object' ? parsed.results : {},
+        running: parsed && parsed.running ? parsed.running : null,
+      };
+    } catch {
+      return { results: {}, running: null };
+    }
+  };
+
+  const [state, setState] = useState(() => loadState());
+  const [selected, setSelected] = useState(null);
+  const [timeLeft, setTimeLeft] = useState(0);
+
+  useEffect(() => {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+  }, [state, storageKey]);
+
+  useEffect(() => {
+    if (!state.running) return;
+    const tick = () => {
+      const elapsed = (Date.now() - state.running.startedAt) / 1000;
+      const remaining = Math.max(0, state.running.seconds - elapsed);
+      setTimeLeft(Math.ceil(remaining));
+      if (remaining <= 0) {
+        setState((prev) => ({
+          results: { ...(prev.results || {}), [String(prev.running.seconds)]: 'lost' },
+          running: null,
+        }));
+      }
+    };
+    tick();
+    const id = window.setInterval(tick, 200);
+    return () => window.clearInterval(id);
+  }, [state.running]);
+
+  const isLocked = (seconds) => Boolean(state.results?.[String(seconds)]) || state.running?.seconds === seconds;
+  const resultFor = (seconds) => state.results?.[String(seconds)] || null;
+  const runningSeconds = state.running?.seconds ?? null;
+
+  const confirmStart = () => {
+    if (!selected || isLocked(selected) || state.running) return;
+    setState((prev) => ({
+      ...prev,
+      running: { seconds: selected, startedAt: Date.now() },
+    }));
+    setTimeLeft(selected);
+  };
+
+  const registerKiss = () => {
+    if (!state.running) return;
+    const seconds = state.running.seconds;
+    setState((prev) => ({
+      results: { ...(prev.results || {}), [String(seconds)]: 'won' },
+      running: null,
+    }));
+  };
+
+  const resetAll = () => {
+    setState({ results: {}, running: null });
+    setSelected(null);
+    setTimeLeft(0);
+  };
+
+  const selectedOption = options.find((o) => o.seconds === selected);
+
+  return (
+    <div className="space-y-5">
+      <div className="rounded-3xl border border-rose-100 bg-gradient-to-br from-rose-50 via-white to-amber-50 p-6">
+        <p className="text-xs font-bold tracking-[0.22em] uppercase text-rose-500">Reto del beso</p>
+        <h4 className="mt-2 text-2xl font-bento-display font-bold text-slate-900">
+          {gift.body || '¿Llegas a tiempo para darme un beso?'}
+        </h4>
+        <div className="mt-4 grid gap-2 text-sm text-slate-700">
+          {options.map((o) => (
+            <div key={o.seconds} className="flex gap-2">
+              <span className="font-semibold text-rose-500 w-10 shrink-0">{o.label}</span>
+              <span>{o.distance}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-sm text-slate-600">
+          Condición: la distancia tiene que ser real y lógica para el tiempo elegido. Si no llego a darte un beso antes de que acabe, te debo una sesión de mimos. Cada tiempo se canjea por separado.
+        </p>
+      </div>
+
+      <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+        <p className="text-sm font-semibold text-slate-700">1) Elige un tiempo (solo se bloquea el que uses)</p>
+        <div className="grid grid-cols-3 gap-3">
+          {options.map((o) => {
+            const active = selected === o.seconds;
+            const result = resultFor(o.seconds);
+            const locked = Boolean(result) || runningSeconds === o.seconds;
+            const running = runningSeconds === o.seconds;
+            return (
+              <button
+                key={o.seconds}
+                type="button"
+                disabled={locked || Boolean(state.running)}
+                onClick={() => setSelected(o.seconds)}
+                className={`rounded-2xl border-2 px-3 py-4 text-center transition-all ${
+                  result === 'won'
+                    ? 'border-emerald-300 bg-emerald-50 text-emerald-700'
+                    : result === 'lost'
+                    ? 'border-amber-300 bg-amber-50 text-amber-800'
+                    : running
+                    ? 'border-rose-400 bg-rose-50 text-rose-700'
+                    : active
+                    ? 'border-rose-400 bg-rose-50 text-rose-700 shadow-sm'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                } ${(locked || state.running) && !running ? 'opacity-80 cursor-not-allowed' : ''}`}
+              >
+                <div className="text-2xl font-bento-display font-bold">{o.seconds}</div>
+                <div className="text-xs font-semibold uppercase tracking-wide">segundos</div>
+                <div className="mt-1 text-[11px] font-semibold">
+                  {result === 'won' ? '💋 logrado' : result === 'lost' ? '⏰ fallado' : running ? 'en curso' : locked ? 'bloqueado' : 'disponible'}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {selectedOption && !state.running && !resultFor(selectedOption.seconds) && (
+          <p className="text-sm text-slate-600 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2">
+            <span className="font-semibold">Condición ({selectedOption.label}):</span> {selectedOption.distance}
+          </p>
+        )}
+
+        {!state.running && (
+          <button
+            type="button"
+            onClick={confirmStart}
+            disabled={!selected || isLocked(selected) || Boolean(state.running)}
+            className="w-full px-4 py-3 rounded-xl text-white font-semibold shadow-sm transition-all hover:opacity-95 disabled:opacity-45 disabled:cursor-not-allowed"
+            style={{ backgroundImage: 'linear-gradient(135deg, #fb7185 0%, #f59e0b 100%)' }}
+          >
+            Confirmar y empezar cuenta atrás
+          </button>
+        )}
+
+        {state.running && (
+          <div className="text-center space-y-4 pt-2">
+            <div className="mx-auto w-36 h-36 rounded-full border-8 border-rose-200 bg-rose-50 flex items-center justify-center">
+              <div>
+                <div className="text-5xl font-bento-display font-bold text-rose-500">{timeLeft}</div>
+                <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mt-1">segundos</div>
+              </div>
+            </div>
+            <p className="text-sm text-slate-600">
+              Reto de <span className="font-semibold">{state.running.seconds}s</span> en marcha.
+            </p>
+            <button
+              type="button"
+              onClick={registerKiss}
+              className="w-full px-4 py-3 rounded-xl text-white font-semibold shadow-sm transition-all hover:opacity-95 active:scale-[0.99]"
+              style={{ backgroundImage: 'linear-gradient(135deg, #f43f5e 0%, #fb7185 100%)' }}
+            >
+              💋 ¡Beso dado!
+            </button>
+          </div>
+        )}
+
+        {!state.running && Object.keys(state.results || {}).length > 0 && (
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-4 space-y-2">
+            {Object.entries(state.results).map(([sec, res]) => (
+              <p key={sec} className={`text-sm ${res === 'won' ? 'text-emerald-700' : 'text-amber-800'}`}>
+                <span className="font-semibold">{sec}s:</span>{' '}
+                {res === 'won' ? '¡Conseguido! 😘' : 'Tiempo agotado... me debes una sesión de mimos 🫶'}
+              </p>
+            ))}
+          </div>
+        )}
+
+        {testMode && (
+          <button
+            type="button"
+            onClick={resetAll}
+            className="w-full px-4 py-2.5 rounded-xl bg-white border border-dashed border-slate-300 text-slate-600 font-semibold hover:bg-slate-50"
+          >
+            Reiniciar pruebas (modo prueba)
+          </button>
+        )}
+
+        <p className="text-xs text-slate-500">
+          Cada tiempo se bloquea solo cuando lo usas. Los demás siguen disponibles.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function GiftContent({ gift, onLetterRevealed, testMode }) {
   if (!gift) return null;
 
   switch (gift.type) {
     case 'text':
       return (
         <div className="bg-amber-50 border border-amber-100 rounded-2xl p-6">
-          <p className="text-sm md:text-sm text-slate-800 leading-relaxed whitespace-pre-line">
-            
+          <p className="text-lg md:text-xl text-slate-800 leading-relaxed whitespace-pre-line">
+            {gift.body}
           </p>
         </div>
       );
@@ -530,13 +733,16 @@ function GiftContent({ gift, onLetterRevealed }) {
       );
 
     case 'letter':
-      return <LetterGift gift={gift} />;
+      return <LetterGift gift={gift} onRevealed={onLetterRevealed} />;
 
     case 'carousel':
       return <CarouselGift gift={gift} />;
 
     case 'coupon':
       return <CouponGift gift={gift} />;
+
+    case 'kiss-timer':
+      return <KissTimerGift gift={gift} testMode={testMode} />;
 
     default:
       return (
@@ -693,7 +899,7 @@ export default function AdventCalendar({ onExit }) {
           </p>
         </div>
 
-        <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-3 bg-white/90 border border-amber-100 rounded-2xl px-4 py-3 shadow-sm">
+        {/* <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-3 bg-white/90 border border-amber-100 rounded-2xl px-4 py-3 shadow-sm">
           <div className="text-sm text-slate-700">
             <span className="font-semibold text-amber-700">{openedCount}/24</span> regalos abiertos
             {!isDecember && !testMode && (
@@ -716,7 +922,7 @@ export default function AdventCalendar({ onExit }) {
           >
             {testMode ? 'Modo prueba: ON' : 'Modo prueba: OFF'}
           </button>
-        </div>
+        </div> */}
 
         {notice && (
           <div className="w-full bg-rose-50 border border-rose-200 text-rose-700 rounded-xl px-4 py-3 text-sm text-center">
@@ -794,6 +1000,7 @@ export default function AdventCalendar({ onExit }) {
               <GiftContent
                 gift={selectedGift}
                 onLetterRevealed={() => setLetterView('transitioning')}
+                testMode={testMode}
               />
             </div>
 
