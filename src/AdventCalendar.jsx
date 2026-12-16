@@ -890,16 +890,16 @@ export default function AdventCalendar({ onExit }) {
         }}
       />
 
-      <header className="relative w-full flex items-center justify-center bg-white/90 backdrop-blur-sm py-3 mb-6 shadow-sm border-b border-amber-100 z-10">
+      <header className="relative w-full flex items-center justify-center gap-3 px-3 bg-white/90 backdrop-blur-sm py-3 mb-6 shadow-sm border-b border-amber-100 z-10 md:px-0">
         {onExit && (
           <button
             onClick={onExit}
-            className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full bg-white border border-amber-200 text-amber-700 font-semibold text-sm shadow-sm hover:bg-amber-50 transition-all z-20"
+            className="shrink-0 rounded-full bg-white border border-amber-200 px-3 py-1.5 text-sm font-semibold text-amber-700 shadow-sm hover:bg-amber-50 transition-all md:absolute md:left-4 md:top-1/2 md:-translate-y-1/2 md:z-20"
           >
             ← MENÚ
           </button>
         )}
-        <h1 className="text-2xl md:text-3xl font-bento-display font-bold text-amber-700 tracking-wide">
+        <h1 className="min-w-0 flex-1 text-center text-base font-bento-display font-bold text-amber-700 tracking-wide sm:text-2xl md:flex-none md:text-3xl">
           CALENDARIO DE ADVIENTO
         </h1>
       </header>
