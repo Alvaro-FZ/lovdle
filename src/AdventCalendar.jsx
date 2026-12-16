@@ -253,6 +253,22 @@ function CarouselGift({ gift }) {
                 <GiftMediaFallback label="Vídeo no disponible todavía" />
               </div>
             )
+          ) : item.type === 'audio' ? (
+            item.src ? (
+              <div key={`${gift.day}-${safeIndex}-${item.src}`} className="w-full p-4 md:p-6">
+                <div className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-rose-50 px-4 py-6 md:px-6 shadow-sm">
+                  <div className="flex items-center">
+                  <audio controls preload="metadata" className="w-full" src={item.src}>
+                    Tu navegador no soporta audio.
+                  </audio>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="w-full p-4">
+                <GiftMediaFallback label="Audio no disponible todavía" />
+              </div>
+            )
           ) : item.src ? (
             <img
               key={`${gift.day}-${safeIndex}-${item.src}`}
@@ -270,7 +286,7 @@ function CarouselGift({ gift }) {
               <GiftMediaFallback label="Imagen no disponible todavía" />
             </div>
           )}
-          {item.type !== 'video' && item.src && (
+          {item.type !== 'video' && item.type !== 'audio' && item.src && (
             <div style={{ display: 'none' }} className="w-full p-4">
               <GiftMediaFallback label="Imagen no disponible todavía" />
             </div>
@@ -322,7 +338,7 @@ function CarouselGift({ gift }) {
         {item.caption ? (
           <p className="text-slate-600">{item.caption}</p>
         ) : (
-          <p className="text-slate-400 text-sm">{item.type === 'video' ? 'Vídeo' : 'Foto'} {safeIndex + 1}</p>
+          <p className="text-slate-400 text-sm">{item.type === 'video' ? 'Vídeo' : item.type === 'audio' ? 'Audio' : 'Foto'} {safeIndex + 1}</p>
         )}
       </div>
     </div>

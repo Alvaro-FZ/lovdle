@@ -15,7 +15,7 @@
  *   - audio      : { day, type:'audio',      title, src, caption? }
  *   - link       : { day, type:'link',       title, url, label?, body? }
  *   - letter     : { day, type:'letter',     title, body, signature?, seal? }
- *   - carousel   : { day, type:'carousel',   title, items: [{ type:'image'|'video', src, caption? }, ...] }
+ *   - carousel   : { day, type:'carousel',   title, items: [{ type:'image'|'video'|'audio', src, caption? }, ...] }
  *   - coupon     : { day, type:'coupon',     title, body, uses?: number, note? }
  *   - kiss-timer : { day, type:'kiss-timer', title, body? }
  */
@@ -119,19 +119,27 @@ export const ADVENT_GIFTS = [
       { type: 'video', src: '/gifts/dia-15/video-15-2.mp4', caption: 'Día de eclipse 🌌' },
       { type: 'video', src: '/gifts/dia-15/video-15-3.mp4', caption: 'Momento gatito' },
     ] }, // AGOSTO
-  { day: 16, type: 'carousel', title: 'Día 16', items: [
-      { type: 'image', src: '/gifts/dia-16/foto-16-1.jpg', caption: 'Placeholder: foto.' },
-      { type: 'image', src: '/gifts/dia-16/foto-16-2.jpg', caption: 'Placeholder: foto.' },
-      { type: 'image', src: '/gifts/dia-16/foto-16-3.webp', caption: 'Placeholder: foto.' },
-      { type: 'image', src: '/gifts/dia-16/foto-16-4.jpg', caption: 'Placeholder: foto.' },
-      { type: 'image', src: '/gifts/dia-16/foto-16-5.jpg', caption: 'Placeholder: foto.' },
-      { type: 'image', src: '/gifts/dia-16/foto-16-6.jpg', caption: 'Placeholder: foto.' },
-      { type: 'image', src: '/gifts/dia-16/foto-16-7.jpg', caption: 'Placeholder: foto.' },
-      { type: 'image', src: '/gifts/dia-16/foto-16-8.jpg', caption: 'Placeholder: foto.' },
-      { type: 'video', src: '/gifts/dia-16/video-16-1.mp4', caption: 'Placeholder: video.' },
-      { type: 'video', src: '/gifts/dia-16/video-16-2.mp4', caption: 'Placeholder: video.' },
+  { day: 16, type: 'carousel', title: 'Agosto bonito', items: [
+      { type: 'image', src: '/gifts/dia-16/foto-16-1.jpg', caption: 'Viaje a Bilvaooo' },
+      { type: 'image', src: '/gifts/dia-16/foto-16-2.jpg', caption: 'Viaje a Bilvaooo' },
+      { type: 'image', src: '/gifts/dia-16/foto-16-3.webp', caption: 'Viaje a Bilvaooo' },
+      { type: 'image', src: '/gifts/dia-16/foto-16-4.jpg', caption: 'Viaje a Bilvaooo' },
+      { type: 'image', src: '/gifts/dia-16/foto-16-5.jpg', caption: 'Viaje a Bilvaooo' },
+      { type: 'image', src: '/gifts/dia-16/foto-16-6.jpg', caption: 'Viaje a Bilvaooo' },
+      { type: 'image', src: '/gifts/dia-16/foto-16-7.jpg', caption: 'Viaje a Bilvaooo' },
+      { type: 'image', src: '/gifts/dia-16/foto-16-8.jpg', caption: 'Viaje a Bilvaooo' },
+      { type: 'video', src: '/gifts/dia-16/video-16-1.mp4', caption: 'Viaje a Bilvaooo' },
+      { type: 'video', src: '/gifts/dia-16/video-16-2.mp4', caption: 'Viaje a Bilvaooo' },
     ] }, // AGOSTO
-  { day: 17, type: 'video', title: 'Día 17', src: '/gifts/dia-17/video-17.mp4', caption: 'Placeholder: vídeo.' }, // SEPTIEMBRE
+  { day: 17, type: 'carousel', title: 'Día 17', items: [
+      { type: 'image', src: '/gifts/dia-17/foto-17-1.jpg', caption: 'Que romántico :3.' },
+      { type: 'image', src: '/gifts/dia-17/foto-17-2.jpeg', caption: 'Holi caracoli!' },
+      { type: 'image', src: '/gifts/dia-17/foto-17-3.jpg', caption: 'Y eso?!??!?' },
+      { type: 'image', src: '/gifts/dia-17/foto-17-4.jpg', caption: 'Uyyuyuyuy' },
+      { type: 'image', src: '/gifts/dia-17/foto-17-5.jpg', caption: 'Culpa del arbolito pendejo' },
+      { type: 'image', src: '/gifts/dia-17/foto-17-6.jpeg', caption: 'UY UN GORDITO' },
+      { type: 'audio', src: '/gifts/dia-17/audio-17-1.mp3', caption: 'Sin palabras...' },
+    ] }, // SEPTIEMBRE
   { day: 18, type: 'image', title: 'Día 18', src: '/gifts/dia-18/foto-18.jpg', caption: 'Placeholder: foto.' }, // SEPTIEMBRE
   { day: 19, type: 'text', title: 'Día 19', body: 'Placeholder: algo que admiro de ti.' }, // OCTUBRE
   { day: 20, type: 'audio', title: 'Día 20', src: '/gifts/dia-20/audio-20.mp3', caption: 'Placeholder: audio.' }, // OCTUBRE
