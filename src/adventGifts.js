@@ -140,7 +140,18 @@ export const ADVENT_GIFTS = [
       { type: 'image', src: '/gifts/dia-17/foto-17-6.jpeg', caption: 'UY UN GORDITO' },
       { type: 'audio', src: '/gifts/dia-17/audio-17-1.mp3', caption: 'Sin palabras...' },
     ] }, // SEPTIEMBRE
-  { day: 18, type: 'image', title: 'Día 18', src: '/gifts/dia-18/foto-18.jpg', caption: 'Placeholder: foto.' }, // SEPTIEMBRE
+  { day: 18, type: 'carousel', title: 'Mención honorífica pt. 2', items: [
+      { type: 'image', src: '/gifts/dia-18/foto-18-1.jpeg', caption: 'Tenía que hacerme el guapo' },
+      { type: 'image', src: '/gifts/dia-18/foto-18-2.jpg', caption: 'Lo siento mi amor' },
+      { type: 'image', src: '/gifts/dia-18/foto-18-3.jpeg', caption: 'Me pasé en este día en verdad' },
+      { type: 'image', src: '/gifts/dia-18/foto-18-4.jpg', caption: 'Pero quería que vieras' },
+      { type: 'image', src: '/gifts/dia-18/foto-18-5.jpg', caption: 'Que novio tan apuesto tienes' },
+      { type: 'image', src: '/gifts/dia-18/foto-18-6.jpg', caption: 'Mira mira mira' },
+      { type: 'image', src: '/gifts/dia-18/foto-18-7.jpg', caption: 'Menuda barbaridad de fotos' },
+      { type: 'image', src: '/gifts/dia-18/foto-18-8.jpeg', caption: 'Aprovecho para decirte' },
+      { type: 'image', src: '/gifts/dia-18/foto-18-9.jpeg', caption: 'Te amo mucho mi amor' },
+      { type: 'image', src: '/gifts/dia-18/foto-18-10.jpg', caption: 'Esta es un espectáculo' },
+    ] }, // SEPTIEMBRE
   { day: 19, type: 'text', title: 'Día 19', body: 'Placeholder: algo que admiro de ti.' }, // OCTUBRE
   { day: 20, type: 'audio', title: 'Día 20', src: '/gifts/dia-20/audio-20.mp3', caption: 'Placeholder: audio.' }, // OCTUBRE
   { day: 21, type: 'image', title: 'Día 21', src: '/gifts/dia-21/foto-21.jpg', caption: 'Placeholder: foto.' }, // NOVIEMBRE
