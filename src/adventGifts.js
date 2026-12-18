@@ -152,7 +152,21 @@ export const ADVENT_GIFTS = [
       { type: 'image', src: '/gifts/dia-18/foto-18-9.jpeg', caption: 'Te amo mucho mi amor' },
       { type: 'image', src: '/gifts/dia-18/foto-18-10.jpg', caption: 'Esta es un espectáculo' },
     ] }, // SEPTIEMBRE
-  { day: 19, type: 'text', title: 'Día 19', body: 'Placeholder: algo que admiro de ti.' }, // OCTUBRE
+  { day: 19, type: 'carousel', title: 'Primera mitad de octubre', items: [
+      { type: 'image', src: '/gifts/dia-19/foto-19-1.jpg', caption: '' },
+      { type: 'image', src: '/gifts/dia-19/foto-19-2.jpeg', caption: '' },
+      { type: 'image', src: '/gifts/dia-19/foto-19-3.jpg', caption: '' },
+      { type: 'image', src: '/gifts/dia-19/foto-19-4.jpg', caption: '' },
+      { type: 'image', src: '/gifts/dia-19/foto-19-5.jpg', caption: '' },
+      { type: 'image', src: '/gifts/dia-19/foto-19-6.jpg', caption: '' },
+      { type: 'image', src: '/gifts/dia-19/foto-19-7.jpg', caption: '' },
+      { type: 'image', src: '/gifts/dia-19/foto-19-8.jpg', caption: '' },
+      { type: 'image', src: '/gifts/dia-19/foto-19-9.jpg', caption: '' },
+      { type: 'image', src: '/gifts/dia-19/foto-19-10.jpg', caption: '' },
+      { type: 'image', src: '/gifts/dia-19/foto-19-11.jpg', caption: '' },
+      { type: 'image', src: '/gifts/dia-19/foto-19-12.jpg', caption: '' },
+      { type: 'image', src: '/gifts/dia-19/foto-19-13.jpg', caption: '' },
+    ] }, // OCTUBRE
   { day: 20, type: 'audio', title: 'Día 20', src: '/gifts/dia-20/audio-20.mp3', caption: 'Placeholder: audio.' }, // OCTUBRE
   { day: 21, type: 'image', title: 'Día 21', src: '/gifts/dia-21/foto-21.jpg', caption: 'Placeholder: foto.' }, // NOVIEMBRE
   { day: 22, type: 'text', title: 'Día 22', body: 'Placeholder: un deseo para nosotros.' }, // NOVIEMBRE
