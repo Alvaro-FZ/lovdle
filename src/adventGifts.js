@@ -170,8 +170,24 @@ export const ADVENT_GIFTS = [
       { type: 'video', src: '/gifts/dia-19/video-19-3.mp4', caption: 'Día de parque muy lindo (te amo)' },
       { type: 'image', src: '/gifts/dia-19/foto-19-13.jpg', caption: 'Día de parque muy lindo (te amo)' },
     ] }, // OCTUBRE
-  { day: 20, type: 'audio', title: 'Día 20', src: '/gifts/dia-20/audio-20.mp3', caption: 'Placeholder: audio.' }, // OCTUBRE
-  { day: 21, type: 'image', title: 'Día 21', src: '/gifts/dia-21/foto-21.jpg', caption: 'Placeholder: foto.' }, // NOVIEMBRE
+  { day: 20, type: 'carousel', title: 'Segunda mitad de octubre', items: [
+      { type: 'video', src: '/gifts/dia-20/video-20-1.mp4', caption: 'Momento rata' },
+      { type: 'video', src: '/gifts/dia-20/video-20-2.mp4', caption: 'Momento rata' },
+      { type: 'image', src: '/gifts/dia-20/foto-20-1.jpg', caption: 'Día de parque :3' },
+      { type: 'image', src: '/gifts/dia-20/foto-20-2.jpg', caption: 'Día de parque :3' },
+      { type: 'image', src: '/gifts/dia-20/foto-20-3.jpg', caption: 'Día de parque :3' },
+      { type: 'image', src: '/gifts/dia-20/foto-20-4.jpg', caption: 'Día de parque :3' },
+      { type: 'image', src: '/gifts/dia-20/foto-20-5.jpeg', caption: 'Día de parque :3' },
+      { type: 'image', src: '/gifts/dia-20/foto-20-6.jpg', caption: 'Histórico' },
+      { type: 'video', src: '/gifts/dia-20/video-20-3.mp4', caption: ':3' },
+    ] }, // OCTUBRE
+  { day: 21, type: 'carousel', title: 'Noviembre :3', items: [
+      { type: 'image', src: '/gifts/dia-21/foto-21-1.jpg', caption: 'Estoy guapo o no?' },
+      { type: 'image', src: '/gifts/dia-21/foto-21-2.jpg', caption: 'Aquí con tu gatito' },
+      { type: 'image', src: '/gifts/dia-21/foto-21-3.jpeg', caption: 'Este día fue surrealista la verdad' },
+      { type: 'video', src: '/gifts/dia-21/video-21-1.mp4', caption: 'Jijijijjiji' },
+      { type: 'video', src: '/gifts/dia-21/video-21-2.mp4', caption: 'Día de Ikeaaaa' }
+    ] }, // NOVIEMBRE
   { day: 22, type: 'text', title: 'Día 22', body: 'Placeholder: un deseo para nosotros.' }, // NOVIEMBRE
   { day: 23, type: 'video', title: 'Día 23', src: '/gifts/dia-23/video-23.mp4', caption: 'Placeholder: vídeo.' }, // DICIEMBRE
   {
