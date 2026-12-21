@@ -188,7 +188,16 @@ export const ADVENT_GIFTS = [
       { type: 'video', src: '/gifts/dia-21/video-21-1.mp4', caption: 'Jijijijjiji' },
       { type: 'video', src: '/gifts/dia-21/video-21-2.mp4', caption: 'Día de Ikeaaaa' }
     ] }, // NOVIEMBRE
-  { day: 22, type: 'text', title: 'Día 22', body: 'Placeholder: un deseo para nosotros.' }, // NOVIEMBRE
+  { day: 22, type: 'carousel', title: 'Día 22', items: [
+      { type: 'image', src: '/gifts/dia-22/foto-22-1.jpg', caption: 'Atardecer de caracolis' },
+      { type: 'image', src: '/gifts/dia-22/foto-22-2.jpg', caption: 'Atardecer de caracolis' },
+      { type: 'image', src: '/gifts/dia-22/foto-22-3.jpg', caption: 'Atardecer de caracolis' },
+      { type: 'image', src: '/gifts/dia-22/foto-22-4.jpg', caption: 'Atardecer de caracolis' },
+      { type: 'image', src: '/gifts/dia-22/foto-22-5.jpg', caption: 'Que guapa te ves 🩵' },
+      { type: 'image', src: '/gifts/dia-22/foto-22-6.jpg', caption: 'ocho mil fotos y un par buenas 🥲' },
+      { type: 'image', src: '/gifts/dia-22/foto-22-7.jpg', caption: 'Bonus clip' },
+      { type: 'image', src: '/gifts/dia-22/foto-22-8.jpg', caption: 'Bonus clip 2' }
+    ] }, // NOVIEMBRE
   { day: 23, type: 'video', title: 'Día 23', src: '/gifts/dia-23/video-23.mp4', caption: 'Placeholder: vídeo.' }, // DICIEMBRE
   {
     day: 24,
