@@ -198,7 +198,21 @@ export const ADVENT_GIFTS = [
       { type: 'image', src: '/gifts/dia-22/foto-22-7.jpg', caption: 'Bonus clip' },
       { type: 'image', src: '/gifts/dia-22/foto-22-8.jpg', caption: 'Bonus clip 2' }
     ] }, // NOVIEMBRE
-  { day: 23, type: 'video', title: 'Día 23', src: '/gifts/dia-23/video-23.mp4', caption: 'Placeholder: vídeo.' }, // DICIEMBRE
+  { day: 23, type: 'carousel', title: 'Diciembre', items: [
+      { type: 'image', src: '/gifts/dia-23/foto-23-12.jpg', caption: 'Eres mi lugar seguro' },
+      { type: 'image', src: '/gifts/dia-23/foto-23-2.jpg', caption: 'Mi sonrisa diaria' },
+      { type: 'image', src: '/gifts/dia-23/foto-23-3.jpg', caption: 'La luz de mi vida' },
+      { type: 'image', src: '/gifts/dia-23/foto-23-4.jpg', caption: 'El calor que me hace falta' },
+      { type: 'image', src: '/gifts/dia-23/foto-23-5.jpg', caption: 'La que me contagia felicidad' },
+      { type: 'image', src: '/gifts/dia-23/foto-23-6.jpg', caption: 'La que me alegra siempre' },
+      { type: 'image', src: '/gifts/dia-23/foto-23-7.jpg', caption: 'Mi estrella favorita' },
+      { type: 'image', src: '/gifts/dia-23/foto-23-8.jpg', caption: 'Que nunca deja de brillar' },
+      { type: 'image', src: '/gifts/dia-23/foto-23-9.jpg', caption: 'Mi princesa Disney' },
+      { type: 'image', src: '/gifts/dia-23/foto-23-10.jpg', caption: 'Y yo tu principe (espero)' },
+      { type: 'image', src: '/gifts/dia-23/foto-23-11.jpg', caption: 'El amor de mi vida' },
+      { type: 'image', src: '/gifts/dia-23/foto-23-1.jpg', caption: 'Te deseo' },
+      { type: 'video', src: '/gifts/dia-23/video-23-1.mp4', caption: 'Feliz Navidad mi amor' }
+    ] }, // DICIEMBRE
   {
     day: 24,
     type: 'letter',
